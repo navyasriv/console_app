@@ -21,59 +21,7 @@ const options = [
 ];
   
 
-// async function main(user_prompt, type = 'general') {
-//     let finalPrompt = user_prompt;
-  
-//     if (type === 'sql') {
-//       finalPrompt = `Convert the following natural language to SQL and return **only** the SQL query, I have column name (id, name, creator, first_release_year, paradigm, typing_discipline) and the table name is programming_languages so try to generate query related to this table. No explanation or description:\n"${user_prompt}"`;
-//     }
-  
-//     try {
-//         const response = await ai.models.generateContent({
-//             model: "gemini-2.5-flash",
-//             contents: [
-//             {
-//                 parts: [{ text: finalPrompt }]
-//             }
-//             ]
-//         });
-    
-//         const rawText = response.candidates?.[0]?.content?.parts?.[0]?.text || '';
-//         const cleanedSQL = rawText.trim().replace(/\s+/g, ' ');
-    
-//         if (cleanedSQL) {
-//             return cleanedSQL;
-//         } else {
-//             throw new Error("Empty response from Gemini.");
-//         }
-//     } catch (err) {
-//       throw new Error('Gemini API error: ' + err.message);
-//     }
-// }
-  
-// function cleanSQL(responseText) {
-//     return responseText
-//     .replace(/```sql|```/gi, '')
-//     .trim();                    
-// }
 
-// async function generateSql(query) {
-//     const cleanedSQL = cleanSQL(query);
-//     console.log("\ngenrated query: \n");
-    
-//     console.log(cleanedSQL);
-//     try {
-//         const [rows] = await pool.query(cleanedSQL);
-
-//         if (rows.length === 0) {
-//             throw new Error('No data returned from SQL query');
-//         }
-//         return rows;
-//     } catch (error) {
-//         console.error('Error executing SQL query:', error.message);
-//         throw error;
-//     }
-// }
   
 async function main() {
     const model = ai.getGenerativeModel({ model: "gemini-1.5-flash" });
