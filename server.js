@@ -5,7 +5,7 @@ const { GoogleGenerativeAI } = require("@google/generative-ai");
 const axios = require('axios');
 const readline = require('readline');
 
-const GEMINI_API_KEY = "AIzaSyB3WPBBmIjZuoPnU8inHcIkjfExVAZ6U2Y";
+const GEMINI_API_KEY = "";
 
 const rl = readline.createInterface({
     input: process.stdin,
